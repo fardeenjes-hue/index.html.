@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastan Mahal Staff Application Form</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use Inter font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'mastan-primary': '#6366F1', // Indigo-500
+                        'mastan-card': '#FFFFFF',   // Card background
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for the blue/purple gradient background */
+        .blue-purple-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Ensuring the form inputs look clean and focused */
+        .form-input {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .form-input:focus {
+            border-color: #6366F1; /* Primary color on focus */
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5); /* Focus ring */
+        }
+    </style>
+</head>
+<body class="font-sans blue-purple-gradient min-h-screen p-4 sm:p-8 flex items-center justify-center">
+
+    <!-- Main Form Container -->
+    <div class="w-full max-w-2xl bg-mastan-card p-6 sm:p-10 rounded-xl shadow-2xl border border-gray-100 backdrop-blur-sm bg-opacity-95">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+                Mastan Mahal Staff Application
+            </h1>
+            <p class="mt-2 text-gray-500 text-lg">
+                Please answer all questions thoughtfully and honestly.
+            </p>
+        </header>
+
+        <!-- The Application Form -->
+        <form id="staffApplicationForm" onsubmit="handleFormSubmit(event)">
+            
+            <!-- Section 1: Personal Details -->
+            <div class="space-y-6 mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Name -->
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                        <input type="text" id="name" name="name" required
+                               class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg">
+                    </div>
+                    
+                    <!-- Age -->
+                    <div>
+                        <label for="age" class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                        <input type="number" id="age" name="age" required min="13" max="99"
+                               placeholder="e.g., 18"
+                               class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Role Preference (Select Dropdown) -->
+            <div class="mb-8">
+                <label for="role" class="block text-sm font-medium text-gray-700 mb-1">
+                    What are you good at? (Moderating/Decorating/Updater/Inviter)
+                </label>
+                <select id="role" name="role" required
+                        class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg bg-white appearance-none cursor-pointer">
+                    <option value="" disabled selected>-- Select your best skill --</option>
+                    <option value="moderating">Moderating</option>
+                    <option value="decorating">Decorating</option>
+                    <option value="updater">Updater</option>
+                    <option value="inviter">Inviter</option>
+                </select>
+            </div>
+
+            <!-- Section 3: Open Text Fields -->
+            <div class="space-y-6 mb-8">
+                
+                <!-- Why do you want to be staff? -->
+                <div>
+                    <label for="why_staff" class="block text-sm font-medium text-gray-700 mb-1">
+                        Why do you want to be staff?
+                    </label>
+                    <textarea id="why_staff" name="why_staff" rows="3" required
+                              placeholder="Describe your motivation and passion for the community."
+                              class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg"></textarea>
+                </div>
+                
+                <!-- Why should we give you this? -->
+                <div>
+                    <label for="why_us" class="block text-sm font-medium text-gray-700 mb-1">
+                        Why do you think we should give you this position?
+                    </label>
+                    <textarea id="why_us" name="why_us" rows="3" required
+                              placeholder="Highlight your relevant experience and unique value."
+                              class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 4: Responsibility Commitments (Checkboxes) -->
+            <div class="mb-8 space-y-4 p-4 rounded-lg bg-indigo-50 border border-indigo-200">
+                
+                <!-- Commitment 1 -->
+                <div class="flex items-start">
+                    <input id="responsibility_role" name="responsibility_role" type="checkbox" required
+                           class="mt-1 h-4 w-4 text-mastan-primary border-gray-300 rounded focus:ring-mastan-primary cursor-pointer">
+                    <label for="responsibility_role" class="ml-3 text-sm font-medium text-gray-700 cursor-pointer">
+                        Will you take full responsibility for your role?
+                    </label>
+                </div>
+                
+                <!-- Commitment 2 -->
+                <div class="flex items-start">
+                    <input id="responsibility_problem" name="responsibility_problem" type="checkbox" required
+                           class="mt-1 h-4 w-4 text-mastan-primary border-gray-300 rounded focus:ring-mastan-primary cursor-pointer">
+                    <label for="responsibility_problem" class="ml-3 text-sm font-medium text-gray-700 cursor-pointer">
+                        Will you take any responsibility if any problem happens?
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submission Message Box (Non-alert replacement) -->
+            <div id="messageBox" class="hidden p-4 rounded-xl text-center font-semibold mb-6 transition duration-300"></div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                    class="w-full bg-mastan-primary text-white py-3 px-4 rounded-xl text-lg font-semibold shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                Submit Application
+            </button>
+        </form>
+    </div>
+
+    <!-- JavaScript for form handling (to prevent default submission and show message) -->
+    <script>
+        function handleFormSubmit(event) {
+            // Prevent the default form submission which would cause a page reload
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            const messageBox = document.getElementById('messageBox');
+            
+            // Log the submitted data to the console for review
+            console.log("--- Mastan Mahal Application Submitted ---");
+            console.log(data);
+            console.log("------------------------------------------");
+
+            // Display a success message in the designated box
+            messageBox.classList.remove('hidden');
+            messageBox.classList.add('bg-green-100', 'text-green-800');
+            messageBox.innerHTML = '<strong>Application Received!</strong> Thank you. The data has been logged to the console.';
+            
+            // Reset the form after successful submission
+            form.reset();
+            
+            // Hide the message after 6 seconds
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
+
